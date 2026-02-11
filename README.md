@@ -1,44 +1,81 @@
-# Prism
+# Morphly
 
-Content negotiation for human communication.
+Write once, speak everyone's language.
 
-Prism is an AI-powered email client built on Gmail that decouples **what you say** from **how it's presented**. Write emails however you want — the system extracts the semantic content (facts, action items, questions, decisions) as structured invariants, then renders each email in the recipient's preferred communication style.
+Morphly adapts your messages to each recipient's communication style. You write the content once — Morphly extracts the semantic core, then re-renders it for each person based on their psycholinguistic profile.
 
-For received emails, the inverse: re-render in _your_ preferred reading format, regardless of how the sender wrote it.
+## How it works
 
-## How It Works
+1. **Write** a message in the compose view
+2. **Add recipients** — Morphly shows their communication style profiles (radar charts)
+3. **See previews** — side-by-side style-adapted renders for each recipient, updating in real-time
+
+Under the hood:
+
+- **Invariant extraction** — LLM extracts structured facts, action items, questions, decisions, sentiment from your message
+- **Style profiling** — analyzes Slack/email history using LIWC (Analytical Thinking, Clout, Authenticity, Emotional Tone), Heylighen-Dewaele Formality, and de Vries CSI Conciseness
+- **Adaptive rendering** — LLM re-renders the invariants in each recipient's style (greeting, formality, structure, tone, verbosity)
+
+## Stack
+
+- **Next.js 16** + React 19 + TypeScript
+- **SQLite** (better-sqlite3) — local-first, no external database
+- **OpenRouter** — unified LLM API (configurable model)
+- **NextAuth** — Google + Slack OAuth
+- **Tailwind CSS 4** + Lucide icons
+
+## Setup
+
+```bash
+pnpm install
+cp .env.local.example .env.local
+# Fill in your API keys in .env.local
+pnpm dev --port 4001
+```
+
+Required environment variables:
+
+| Variable | Description |
+|----------|-------------|
+| `AUTH_SECRET` | NextAuth secret (`openssl rand -base64 32`) |
+| `OPENROUTER_API_KEY` | OpenRouter API key for LLM calls |
+| `SLACK_CLIENT_ID` | Slack app client ID |
+| `SLACK_CLIENT_SECRET` | Slack app client secret |
+
+Optional:
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `AUTH_GOOGLE_ID` | — | Google OAuth client ID |
+| `AUTH_GOOGLE_SECRET` | — | Google OAuth client secret |
+| `OPENROUTER_MODEL` | `google/gemini-2.0-flash-001` | LLM model to use |
+
+## Syncing style profiles
+
+1. Go to **Settings** → connect your Slack workspace
+2. Go to **Contacts** → click **Sync from Slack**
+3. Morphly fetches messages, filters for style-relevant content, and runs LLM analysis to build each person's profile
+
+## Project structure
 
 ```
-Compose → Extract Invariants → Apply Recipient Style → Render → Send
-Receive → Extract Invariants → Apply Your Style → Render → Display
+src/
+  app/
+    (app)/          # Authenticated app routes
+      compose/      # Message compose + side-by-side previews
+      contacts/     # Contact list + style profile viewer
+      settings/     # Account connections + preferences
+    api/
+      contacts/     # Contact CRUD
+      invariant/    # Semantic extraction
+      render/       # Style-adapted rendering
+      slack/        # Slack OAuth + sync
+  components/       # Shared UI components
+  lib/
+    db/             # SQLite database layer
+    invariant/      # Extraction prompts
+    render/         # Render prompts
+    slack/          # Slack client + message filtering
+    style/          # Style analyzer (LLM-based)
+    llm.ts          # OpenRouter client
 ```
-
-**Style profiles** are learned automatically from your Slack messages and sent emails. Each contact gets a profile capturing their preferred verbosity, formality, structure, and tone.
-
-## Status
-
-Design phase. See `docs/` for the full SDD artifacts:
-
-- [`spec.md`](docs/spec.md) — Product specification
-- [`research.md`](docs/research.md) — Technology survey & prior art
-- [`data-model.md`](docs/data-model.md) — Entity schemas & SQLite schema
-- [`plan.md`](docs/plan.md) — Architecture & implementation plan
-- [`tasks.md`](docs/tasks.md) — Implementation checklist
-- [`contracts/`](docs/contracts/) — API contracts between components
-
-## Tech Stack
-
-- **Frontend**: Next.js 15 + React 19 + Tailwind + shadcn/ui
-- **Backend**: Node.js (Next.js API routes)
-- **Database**: SQLite (local-first, private by default)
-- **LLM**: Claude API (Anthropic) — extraction via Sonnet, analysis via Haiku
-- **Email**: Gmail API
-- **Style Learning**: Slack API (read-only)
-
-## Privacy
-
-- Local-first: all data stored on your machine
-- No raw email content persisted — only extracted invariants (cached 30 days)
-- Style profiles are numerical dimensions, not stored messages
-- Slack messages processed and discarded — only statistical summaries kept
-- You bring your own API keys
