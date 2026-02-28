@@ -1,35 +1,28 @@
 # Morphly
 
-Write once, speak everyone's language.
+**Write once, land differently for everyone.**
 
-Morphly adapts your messages to each recipient's communication style. You write the content once — Morphly extracts the semantic core, then re-renders it for each person based on their psycholinguistic profile.
+You compose a message once. Morphly adapts it for each recipient — matching their tone, structure, formality, and style — so your words actually land.
+
+## The problem
+
+You write one message and send it to five people. The direct colleague who wants bullet points. The executive who reads only the first sentence. The collaborator who needs context. You either write five versions (you won't) or send one that fits some people and misses others.
 
 ## How it works
 
-1. **Write** a message in the compose view
-2. **Add recipients** — Morphly shows their communication style profiles (radar charts)
-3. **See previews** — side-by-side style-adapted renders for each recipient, updating in real-time
+1. **Connect Slack or Gmail** — Morphly analyzes each contact's message history to build their style profile
+2. **Compose your message** — write your content once, naturally
+3. **See live previews** — side-by-side adapted versions for each recipient, updating as you type
+4. **Send with confidence** — pick the version that works, or use them all
 
-Under the hood:
-
-- **Invariant extraction** — LLM extracts structured facts, action items, questions, decisions, sentiment from your message
-- **Style profiling** — analyzes Slack/email history using LIWC (Analytical Thinking, Clout, Authenticity, Emotional Tone), Heylighen-Dewaele Formality, and de Vries CSI Conciseness
-- **Adaptive rendering** — LLM re-renders the invariants in each recipient's style (greeting, formality, structure, tone, verbosity)
-
-## Stack
-
-- **Next.js 16** + React 19 + TypeScript
-- **SQLite** (better-sqlite3) — local-first, no external database
-- **OpenRouter** — unified LLM API (configurable model)
-- **NextAuth** — Google + Slack OAuth
-- **Tailwind CSS 4** + Lucide icons
+Each adaptation preserves your exact meaning — facts, action items, questions, decisions — and re-expresses it in the recipient's preferred voice: their greeting style, formality level, structure, sentence length, and tone.
 
 ## Setup
 
 ```bash
 pnpm install
 cp .env.local.example .env.local
-# Fill in your API keys in .env.local
+# Fill in your API keys
 pnpm dev --port 4001
 ```
 
@@ -46,36 +39,18 @@ Optional:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `AUTH_GOOGLE_ID` | — | Google OAuth client ID |
+| `AUTH_GOOGLE_ID` | — | Google OAuth client ID (for Gmail) |
 | `AUTH_GOOGLE_SECRET` | — | Google OAuth client secret |
 | `OPENROUTER_MODEL` | `google/gemini-2.0-flash-001` | LLM model to use |
 
-## Syncing style profiles
+## Syncing contacts
 
-1. Go to **Settings** → connect your Slack workspace
-2. Go to **Contacts** → click **Sync from Slack**
-3. Morphly fetches messages, filters for style-relevant content, and runs LLM analysis to build each person's profile
+1. **Settings** → connect Slack or Google
+2. **Contacts** → click **Sync from Slack**
+3. Morphly builds a style profile for each person from their message history
 
-## Project structure
+Style profiles capture: formality level, analytical vs. conversational tone, preferred structure (bullets, prose, numbered lists), greeting and signoff style, and typical message length.
 
-```
-src/
-  app/
-    (app)/          # Authenticated app routes
-      compose/      # Message compose + side-by-side previews
-      contacts/     # Contact list + style profile viewer
-      settings/     # Account connections + preferences
-    api/
-      contacts/     # Contact CRUD
-      invariant/    # Semantic extraction
-      render/       # Style-adapted rendering
-      slack/        # Slack OAuth + sync
-  components/       # Shared UI components
-  lib/
-    db/             # SQLite database layer
-    invariant/      # Extraction prompts
-    render/         # Render prompts
-    slack/          # Slack client + message filtering
-    style/          # Style analyzer (LLM-based)
-    llm.ts          # OpenRouter client
-```
+## License
+
+MIT

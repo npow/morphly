@@ -15,9 +15,9 @@ export const MOCK_MESSAGES: GmailMessage[] = [
     id: "msg-001",
     threadId: "thread-001",
     labelIds: ["INBOX", "UNREAD"],
-    from: "Sarah Chen <sarah.chen@acme.co>",
-    to: ["you@morphly.dev"],
-    cc: ["team@acme.co"],
+    from: "Alice Example <alice@example-corp.com>",
+    to: ["me@example.com"],
+    cc: ["team@example-corp.com"],
     subject: "Q4 Revenue Report - Final Numbers",
     snippet:
       "Hi team, I've finalized the Q4 revenue numbers. We closed at $4.2M, which is 12% above target...",
@@ -31,17 +31,17 @@ Key highlights:
 - Churn rate: 2.1% (down from 3.4% in Q3)
 - NRR: 118%
 
-The biggest contributor was the partnership with Meridian Corp, which alone brought in $620K. I've attached the full breakdown in the spreadsheet.
+The biggest contributor was the partnership with Apex Corp, which alone brought in $620K. I've attached the full breakdown in the spreadsheet.
 
 A few things to note for the board deck:
 1. We should highlight the churn improvement — it's our best quarter ever
-2. The Meridian deal pipeline has 3 more accounts in late stage
+2. The Apex deal pipeline has 3 more accounts in late stage
 3. APAC expansion contributed 22% of new revenue
 
 Can everyone review by Wednesday EOD? I need to incorporate feedback before sending to the board.
 
 Best regards,
-Sarah`,
+Alice`,
     date: "2026-02-09T09:15:00Z",
     isRead: false,
   },
@@ -49,8 +49,8 @@ Sarah`,
     id: "msg-002",
     threadId: "thread-002",
     labelIds: ["INBOX", "UNREAD"],
-    from: "Mike Rodriguez <mike.r@devteam.io>",
-    to: ["you@morphly.dev"],
+    from: "Bob Sample <bob@devteam-sample.com>",
+    to: ["me@example.com"],
     cc: [],
     subject: "Re: API Migration Timeline",
     snippet:
@@ -71,7 +71,7 @@ Also — can we chat about the breaking changes doc? I want to make sure we're n
 
 Lmk when you're free to sync.
 
-Mike`,
+Bob`,
     date: "2026-02-09T08:42:00Z",
     isRead: false,
   },
@@ -79,9 +79,9 @@ Mike`,
     id: "msg-003",
     threadId: "thread-003",
     labelIds: ["INBOX"],
-    from: "Priya Patel <priya@designhub.com>",
-    to: ["you@morphly.dev"],
-    cc: ["sarah.chen@acme.co"],
+    from: "Carol Design <carol@design-sample.com>",
+    to: ["me@example.com"],
+    cc: ["alice@example-corp.com"],
     subject: "Team offsite planning - venue options",
     snippet:
       "Hi there, I've narrowed down the venue options for our March offsite to three finalists...",
@@ -112,7 +112,7 @@ I'm leaning toward Cavallo Point — the setting really encourages the kind of c
 Could you let me know your preference by Friday? I need to put down a deposit.
 
 Thanks,
-Priya`,
+Carol`,
     date: "2026-02-08T16:30:00Z",
     isRead: true,
   },
@@ -120,9 +120,9 @@ Priya`,
     id: "msg-004",
     threadId: "thread-004",
     labelIds: ["INBOX", "UNREAD"],
-    from: "David Kim <david.kim@acme.co>",
-    to: ["you@morphly.dev"],
-    cc: ["mike.r@devteam.io"],
+    from: "Dan Dev <dan@example-corp.com>",
+    to: ["me@example.com"],
+    cc: ["bob@devteam-sample.com"],
     subject: "PR #456 - Review needed: Streaming response handler",
     snippet:
       "I've opened PR #456 for the streaming response handler. This implements the SSE-based approach we discussed...",
@@ -146,7 +146,7 @@ I've also added a performance benchmark — streaming 10K events takes ~340ms on
 
 Let me know if you have questions. I'm around all day.
 
-- David`,
+- Dan`,
     date: "2026-02-08T14:15:00Z",
     isRead: false,
   },
@@ -154,8 +154,8 @@ Let me know if you have questions. I'm around all day.
     id: "msg-005",
     threadId: "thread-005",
     labelIds: ["INBOX"],
-    from: "Lisa Thompson <lisa.t@legalteam.co>",
-    to: ["you@morphly.dev"],
+    from: "Eve Legal <eve@legal-sample.com>",
+    to: ["me@example.com"],
     cc: [],
     subject: "Updated vendor contract - Cloudflare renewal",
     snippet:
@@ -177,7 +177,7 @@ Also, they removed the SLA credit for <99.99% uptime that was in the original. I
 Please review and let me know if you're comfortable proceeding, or if you'd like me to negotiate further.
 
 Best,
-Lisa Thompson
+Eve Legal
 Senior Legal Counsel`,
     date: "2026-02-08T11:00:00Z",
     isRead: true,
@@ -186,8 +186,8 @@ Senior Legal Counsel`,
     id: "msg-006",
     threadId: "thread-006",
     labelIds: ["INBOX"],
-    from: "Sarah Chen <sarah.chen@acme.co>",
-    to: ["you@morphly.dev"],
+    from: "Alice Example <alice@example-corp.com>",
+    to: ["me@example.com"],
     cc: [],
     subject: "Re: Hiring update - Senior Frontend Engineer",
     snippet:
@@ -196,11 +196,11 @@ Senior Legal Counsel`,
 
 We had 3 great final-round candidates this week:
 
-1. Jordan Reeves - 7 years exp, ex-Stripe. Strongest technical interview we've had. Wants $195K + equity. Available in 2 weeks.
+1. Jordan R. - 7 years exp, ex-Stripe. Strongest technical interview we've had. Wants $195K + equity. Available in 2 weeks.
 
-2. Anika Desai - 5 years exp, currently at Vercel. Amazing portfolio, deep Next.js expertise. Wants $180K + equity. 4 week notice period.
+2. Anika D. - 5 years exp, currently at Vercel. Amazing portfolio, deep Next.js expertise. Wants $180K + equity. 4 week notice period.
 
-3. Marcus Webb - 6 years exp, ex-Linear. Great system design, excellent culture fit. Wants $185K + equity. Available immediately.
+3. Marcus W. - 6 years exp, ex-Linear. Great system design, excellent culture fit. Wants $185K + equity. Available immediately.
 
 My ranking: Jordan > Marcus > Anika, though honestly any of them would be great. Jordan's Stripe experience is directly relevant to what we're building.
 
@@ -209,7 +209,7 @@ Budget for the role was $170-190K. Jordan is slightly above range but I think wo
 Want to debrief tomorrow morning? I'd like to make an offer before the weekend.
 
 Best regards,
-Sarah`,
+Alice`,
     date: "2026-02-07T17:45:00Z",
     isRead: true,
   },
@@ -217,8 +217,8 @@ Sarah`,
     id: "msg-007",
     threadId: "thread-007",
     labelIds: ["INBOX", "UNREAD"],
-    from: "Alex Novak <alex.novak@analytics.dev>",
-    to: ["you@morphly.dev", "team@acme.co"],
+    from: "Frank Ops <frank@ops-sample.com>",
+    to: ["me@example.com", "team@example-corp.com"],
     cc: [],
     subject: "Production incident post-mortem: Feb 6 outage",
     snippet:
@@ -243,13 +243,13 @@ Impact:
 - No data loss
 
 Action items:
-1. [P0] Add connection pool monitoring alerts (assigned: Alex, due: Feb 10)
-2. [P1] Implement connection pool isolation for batch jobs (assigned: David, due: Feb 14)
-3. [P2] Add pre-deploy checks for connection pool configuration (assigned: Mike, due: Feb 21)
+1. [P0] Add connection pool monitoring alerts (assigned: Frank, due: Feb 10)
+2. [P1] Implement connection pool isolation for batch jobs (assigned: Dan, due: Feb 14)
+3. [P2] Add pre-deploy checks for connection pool configuration (assigned: Bob, due: Feb 21)
 
 Let me know if you have questions or want to discuss further.
 
-Alex Novak
+Frank Ops
 Site Reliability Engineer`,
     date: "2026-02-07T10:30:00Z",
     isRead: false,
@@ -258,8 +258,8 @@ Site Reliability Engineer`,
     id: "msg-008",
     threadId: "thread-008",
     labelIds: ["INBOX"],
-    from: "Priya Patel <priya@designhub.com>",
-    to: ["you@morphly.dev"],
+    from: "Carol Design <carol@design-sample.com>",
+    to: ["me@example.com"],
     cc: [],
     subject: "Brand refresh mockups - Round 2",
     snippet:
@@ -280,7 +280,7 @@ One thing I want to flag: the marketing team has asked if we can keep the origin
 Can we do a 30-min review session this week? I'd love to walk through the rationale for some of the decisions.
 
 Thanks,
-Priya`,
+Carol`,
     date: "2026-02-06T15:20:00Z",
     isRead: true,
   },
@@ -288,8 +288,8 @@ Priya`,
     id: "msg-009",
     threadId: "thread-009",
     labelIds: ["INBOX"],
-    from: "Mike Rodriguez <mike.r@devteam.io>",
-    to: ["you@morphly.dev"],
+    from: "Bob Sample <bob@devteam-sample.com>",
+    to: ["me@example.com"],
     cc: [],
     subject: "Quick question about the caching strategy",
     snippet:
@@ -311,9 +311,9 @@ Thoughts?`,
     id: "msg-010",
     threadId: "thread-010",
     labelIds: ["INBOX"],
-    from: "David Kim <david.kim@acme.co>",
-    to: ["you@morphly.dev", "mike.r@devteam.io"],
-    cc: ["sarah.chen@acme.co"],
+    from: "Dan Dev <dan@example-corp.com>",
+    to: ["me@example.com", "bob@devteam-sample.com"],
+    cc: ["alice@example-corp.com"],
     subject: "RFC: Event-driven architecture for notifications",
     snippet:
       "I've drafted an RFC for moving our notification system to an event-driven architecture...",
@@ -344,7 +344,7 @@ I'd like to discuss in our next architecture review (Thursday). Please skim the 
 Link: [Notion RFC - Event-Driven Notifications]
 
 Thanks,
-David`,
+Dan`,
     date: "2026-02-05T14:00:00Z",
     isRead: true,
   },
@@ -369,10 +369,10 @@ export const MOCK_THREADS: GmailThread[] = MOCK_MESSAGES.map((msg) => ({
 export const MOCK_CONTACTS: Contact[] = [
   {
     id: "contact-001",
-    displayName: "Sarah Chen",
+    displayName: "Alice Example",
     identities: {
-      email: ["sarah.chen@acme.co"],
-      slack: ["@sarah.chen"],
+      email: ["alice@example-corp.com"],
+      slack: ["@alice"],
     },
     styleProfileId: "profile-001",
     relationship: "colleague",
@@ -380,10 +380,10 @@ export const MOCK_CONTACTS: Contact[] = [
   },
   {
     id: "contact-002",
-    displayName: "Mike Rodriguez",
+    displayName: "Bob Sample",
     identities: {
-      email: ["mike.r@devteam.io"],
-      slack: ["@mikr"],
+      email: ["bob@devteam-sample.com"],
+      slack: ["@bobs"],
     },
     styleProfileId: "profile-002",
     relationship: "colleague",
@@ -391,10 +391,10 @@ export const MOCK_CONTACTS: Contact[] = [
   },
   {
     id: "contact-003",
-    displayName: "Priya Patel",
+    displayName: "Carol Design",
     identities: {
-      email: ["priya@designhub.com"],
-      slack: ["@priya"],
+      email: ["carol@design-sample.com"],
+      slack: ["@carol"],
     },
     styleProfileId: "profile-003",
     relationship: "colleague",
@@ -402,10 +402,10 @@ export const MOCK_CONTACTS: Contact[] = [
   },
   {
     id: "contact-004",
-    displayName: "David Kim",
+    displayName: "Dan Dev",
     identities: {
-      email: ["david.kim@acme.co"],
-      slack: ["@dkim"],
+      email: ["dan@example-corp.com"],
+      slack: ["@dand"],
     },
     styleProfileId: "profile-004",
     relationship: "colleague",
@@ -413,21 +413,21 @@ export const MOCK_CONTACTS: Contact[] = [
   },
   {
     id: "contact-005",
-    displayName: "Lisa Thompson",
+    displayName: "Eve Legal",
     identities: {
-      email: ["lisa.t@legalteam.co"],
-      slack: ["@lisa.thompson"],
+      email: ["eve@legal-sample.com"],
+      slack: ["@evel"],
     },
     styleProfileId: "profile-005",
     relationship: "external",
-    metadata: { company: "LegalTeam Co", title: "Senior Legal Counsel" },
+    metadata: { company: "Legal Sample Co", title: "Senior Legal Counsel" },
   },
   {
     id: "contact-006",
-    displayName: "Alex Novak",
+    displayName: "Frank Ops",
     identities: {
-      email: ["alex.novak@analytics.dev"],
-      slack: ["@anovak"],
+      email: ["frank@ops-sample.com"],
+      slack: ["@franko"],
     },
     styleProfileId: "profile-006",
     relationship: "colleague",
@@ -656,10 +656,10 @@ export const MOCK_INVARIANT: EmailInvariant = {
       sourceQuote: "Churn rate: 2.1% (down from 3.4% in Q3)",
     },
     {
-      content: "Meridian Corp partnership contributed $620K",
+      content: "Apex Corp partnership contributed $620K",
       confidence: 0.95,
       sourceQuote:
-        "the partnership with Meridian Corp, which alone brought in $620K",
+        "the partnership with Apex Corp, which alone brought in $620K",
     },
     {
       content: "APAC expansion contributed 22% of new revenue",
@@ -677,7 +677,7 @@ export const MOCK_INVARIANT: EmailInvariant = {
     },
     {
       description: "Incorporate feedback into board deck",
-      assignee: "Sarah Chen",
+      assignee: "Alice Example",
       dueDate: "2026-02-12T12:00:00Z",
       priority: "high",
       status: "pending",
@@ -686,7 +686,7 @@ export const MOCK_INVARIANT: EmailInvariant = {
   questions: [
     {
       question: "Can everyone review by Wednesday EOD?",
-      askedBy: "Sarah Chen",
+      askedBy: "Alice Example",
       answered: false,
       answer: null,
     },
@@ -694,7 +694,7 @@ export const MOCK_INVARIANT: EmailInvariant = {
   decisions: [
     {
       description: "Highlight churn improvement in board deck",
-      madeBy: "Sarah Chen",
+      madeBy: "Alice Example",
       date: "2026-02-09",
       rationale: "Best quarter ever for churn rate",
     },
@@ -718,8 +718,8 @@ export const MOCK_INVARIANT: EmailInvariant = {
     },
     {
       type: "other",
-      value: "Meridian Corp partnership",
-      label: "Meridian Corp",
+      value: "Apex Corp partnership",
+      label: "Apex Corp",
     },
   ],
   threadContext: {
