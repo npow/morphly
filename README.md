@@ -1,5 +1,7 @@
 # Morphly
 
+[![Docs](https://img.shields.io/badge/docs-mintlify-18a34a?style=flat-square)](https://mintlify.com/npow/morphly)
+
 **Write once, land differently for everyone.**
 
 You compose a message once. Morphly adapts it for each recipient — matching their tone, structure, formality, and style — so your words actually land.
